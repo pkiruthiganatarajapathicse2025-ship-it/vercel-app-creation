@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Linear Search</title>
+</head>
+<body>
+
+    <h2>Linear Search Program</h2>
+
+    <label>Enter elements (comma separated):</label><br>
+    <input type="text" id="array" placeholder="10,20,30,40,50"><br><br>
+
+    <label>Enter target element:</label><br>
+    <input type="number" id="target"><br><br>
+
+    <button onclick="linearSearch()">Search</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function linearSearch() {
+
+            let arr = document.getElementById("array").value
+                      .split(",")
+                      .map(Number);
+
+            let target = Number(document.getElementById("target").value);
+
+            let position = -1;
+
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] === target) {
+                    position = i;
+                    break;
+                }
+            }
+
+            if (position !== -1) {
+                document.getElementById("result").innerHTML =
+                    "Element found at index " + position;
+            } else {
+                document.getElementById("result").innerHTML =
+                    "Element not found";
+            }
+        }
+    </script>
+
+</body>
+</html>
